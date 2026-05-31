@@ -188,3 +188,7 @@ If you encounter issues:
 ## 🔄 Updates
 
 Everything in rockstar-programmer project is actively maintained. Check our skool community for updates.
+
+## Credits
+
+Credits to Patryk Karpinski who made this repository available to me through his Rockstar Programmer course. Go checkout his programme [here](https://www.skool.com/rockstar-programmers-3928).
