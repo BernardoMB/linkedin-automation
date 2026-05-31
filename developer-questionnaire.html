@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Skill Summary Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.4;
+            color: #ffffff;
+            background: #000000;
+            min-height: 100vh;
+            padding: 15px;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            color: #ffffff;
+            padding: 40px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+        }
+
+        .logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .header-content h1 {
+            margin: 0;
+            font-size: 2.2em;
+            color: #ffffff;
+        }
+
+        .header-content p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.8;
+            color: #ffffff;
+        }
+
+        .content {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .category {
+            margin-bottom: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.02);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .category-header {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .category-content {
+            padding: 15px;
+        }
+
+
+        .instruction-header {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .instruction-header h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.2rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .instruction-header p {
+            margin: 0;
+            font-size: 1rem;
+            color: #ffffff;
+            opacity: 0.8;
+        }
+
+        .question-item {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            backdrop-filter: blur(3px);
+        }
+
+        .question-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .grid-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(3px);
+        }
+
+        .grid-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateY(-2px);
+        }
+
+        .grid-label {
+            font-size: 1rem;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .grid-input {
+            width: 50px;
+            padding: 4px 6px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: rgba(0, 0, 0, 0.2);
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .grid-input:focus {
+            outline: none;
+            border-color: rgb(223, 198, 108);
+            box-shadow: 0 0 0 2px rgba(223, 198, 108, 0.2);
+        }
+
+        label {
+            display: block;
+            margin: 0;
+            font-weight: 500;
+            color: #ffffff;
+            font-size: 1rem;
+            flex: 1;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 60px;
+            padding: 6px 8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: rgba(0, 0, 0, 0.2);
+            color: #ffffff;
+            text-align: center;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: rgb(223, 198, 108);
+            box-shadow: 0 0 0 3px rgba(223, 198, 108, 0.2);
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: rgb(223, 198, 108);
+        }
+
+        .radio-item label {
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+            color: #ffffff;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .generate-btn, .clear-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            flex: 1;
+            min-width: 200px;
+            backdrop-filter: blur(10px);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .clear-btn {
+            background: rgba(255, 100, 100, 0.1);
+            border: 1px solid rgba(255, 100, 100, 0.2);
+        }
+
+        .clear-btn:hover {
+            background: rgba(255, 100, 100, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 100, 100, 0.2);
+        }
+
+        .generate-btn:active, .clear-btn:active {
+            transform: translateY(0);
+        }
+
+        .progress {
+            background: #e1e8ed;
+            border-radius: 10px;
+            height: 6px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .stat-label {
+            color: #ffffff;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .job-titles-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        .job-titles-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin: 0 0 10px 0;
+        }
+
+        .job-titles-description {
+            font-size: 1rem;
+            color: #ffffff;
+            opacity: 0.8;
+            margin: 0 0 15px 0;
+            line-height: 1.4;
+        }
+
+        .job-titles-textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: rgba(0, 0, 0, 0.2);
+            color: #ffffff;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .job-titles-textarea:focus {
+            outline: none;
+            border-color: rgb(223, 198, 108);
+            box-shadow: 0 0 0 3px rgba(223, 198, 108, 0.2);
+        }
+
+        .job-titles-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 60px;
+            padding: 8px 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: rgba(0, 0, 0, 0.2);
+            color: #ffffff;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .salary-textarea {
+            width: 200px;
+            min-height: 40px;
+            max-height: 60px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: rgb(223, 198, 108);
+            box-shadow: 0 0 0 3px rgba(223, 198, 108, 0.2);
+        }
+
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .others-section {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .others-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #ffffff;
+            margin: 0 0 10px 0;
+        }
+
+        .others-description {
+            font-size: 0.9rem;
+            color: #ffffff;
+            opacity: 0.7;
+            margin: 0 0 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 8px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .grid-layout {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 10px;
+            }
+
+            .grid-item {
+                padding: 8px;
+            }
+
+            .grid-label {
+                font-size: 0.75rem;
+            }
+
+            .grid-input {
+                width: 45px;
+                padding: 3px 5px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="https://rockstar-programmer.com" target="_blank" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:v="https://svgstorm.com" viewBox="0 0 1156 865" width="1156" height="865">
+                    <g fill="#E4BD5D" fill-opacity="1.00" stroke="None">
+                        <path d="M 0.00 2.00 C 14.64 15.18 27.84 29.38 42.00 43.00 C 40.79 41.52 39.05 39.98 39.00 38.00 C 59.33 57.50 79.55 77.71 99.00 98.00 C 100.03 99.26 101.01 100.79 102.00 102.00 C 111.14 113.13 122.03 123.57 132.25 132.75 C 142.47 141.92 151.85 156.42 164.00 163.00 C 171.77 167.20 185.73 181.51 190.00 189.00 C 195.12 197.98 206.36 205.86 214.25 213.75 C 222.13 221.65 230.75 232.99 240.00 238.00 C 251.03 243.97 264.89 260.44 274.00 271.00 C 275.80 273.09 277.96 275.24 280.00 277.00 C 283.58 280.09 286.73 283.73 290.00 287.00 C 292.42 289.07 293.71 290.25 295.00 293.00 C 295.12 293.26 295.73 293.79 296.00 294.00 C 317.76 310.95 336.47 333.24 356.25 352.75 C 376.03 372.26 397.21 391.60 415.75 412.25 C 434.29 432.90 459.37 449.64 475.00 472.00 C 475.16 472.23 476.00 472.00 476.00 472.00 C 478.49 470.41 483.67 479.47 486.75 481.25 C 489.83 483.02 494.96 490.35 496.00 492.00 C 503.88 504.48 520.22 513.40 529.00 526.00 C 510.89 531.98 493.49 540.41 476.00 548.00 C 475.95 548.35 475.33 548.83 475.00 549.00 C 473.10 549.99 471.09 550.57 469.00 551.00 C 466.95 547.55 463.00 545.42 461.00 542.00 C 457.48 534.47 461.44 521.53 452.25 516.75 C 443.06 511.97 442.25 505.24 434.75 500.25 C 427.26 495.25 423.60 488.19 416.75 483.25 C 409.90 478.30 405.98 471.59 399.75 466.25 C 393.52 460.90 388.18 455.78 382.25 449.75 C 376.32 443.72 370.06 438.71 364.25 432.75 C 358.44 426.79 352.50 422.15 346.75 416.25 C 341.00 410.35 334.94 405.77 329.25 399.75 C 323.56 393.73 316.88 388.77 311.00 383.00 C 310.39 386.17 312.25 390.65 310.00 393.00 C 305.33 388.59 299.68 384.26 296.00 379.00 C 295.84 378.77 295.00 379.00 295.00 379.00 C 295.63 385.94 294.33 393.06 295.00 400.00 C 298.85 439.73 295.10 481.35 296.00 522.00 C 296.90 562.65 296.00 604.26 296.00 645.00 C 300.67 645.00 305.33 645.00 310.00 645.00 C 310.00 710.33 310.00 775.67 310.00 841.00 C 321.08 837.61 331.56 831.91 342.23 827.23 C 352.90 822.55 363.41 817.73 374.08 813.08 C 384.74 808.42 395.07 803.61 405.70 798.69 C 416.32 793.78 427.60 789.17 438.22 784.22 C 448.85 779.27 459.53 775.14 470.08 770.08 C 480.62 765.01 491.36 760.79 502.03 756.03 C 512.69 751.26 523.38 745.67 534.08 741.08 C 544.77 736.48 555.57 732.06 566.08 727.08 C 576.58 722.09 587.30 717.14 598.02 713.02 C 608.75 708.91 619.54 702.08 630.08 698.08 C 640.62 694.07 651.69 687.09 662.08 684.08 C 672.46 681.07 683.53 670.39 693.69 669.69 C 703.86 669.00 709.72 685.00 718.25 690.75 C 726.78 696.50 733.63 706.70 741.75 713.25 C 749.86 719.81 756.81 729.00 764.75 736.25 C 772.69 743.50 780.35 752.19 788.25 759.75 C 796.15 767.32 803.30 774.97 811.25 782.75 C 819.20 790.53 826.06 797.68 834.25 805.75 C 842.44 813.82 849.60 820.15 858.25 828.75 C 866.90 837.36 872.78 847.66 887.00 846.00 C 901.22 844.34 918.07 846.73 933.00 846.00 C 947.93 845.27 964.78 846.34 980.00 846.00 C 995.22 845.66 1010.67 846.16 1026.00 846.00 C 1041.33 845.84 1056.56 846.08 1072.00 846.00 C 1087.44 845.92 1103.50 846.06 1119.00 846.00 C 1026.80 749.80 929.07 657.20 837.00 561.00 C 851.10 556.44 861.56 565.87 869.75 575.25 C 877.95 584.63 885.50 590.53 894.00 599.00 C 890.21 596.06 886.32 590.78 884.00 587.00 C 891.67 583.60 899.10 579.02 906.00 574.00 C 900.13 566.18 892.07 559.90 884.75 553.25 C 877.44 546.60 870.24 539.57 862.75 533.25 C 855.27 526.92 848.27 519.39 840.75 513.25 C 833.23 507.11 826.50 499.09 819.25 492.75 C 812.00 486.41 804.13 478.86 796.92 473.08 C 789.70 467.30 782.11 457.40 774.77 453.23 C 767.43 449.06 760.25 431.78 751.77 437.77 C 743.29 443.76 732.41 443.82 729.00 432.00 C 720.82 420.71 707.85 409.87 697.70 400.30 C 687.54 390.73 677.29 375.65 665.00 369.00 C 650.58 361.19 639.47 343.09 625.75 331.25 C 612.03 319.41 599.13 303.98 585.75 291.25 C 572.37 278.52 558.82 264.47 545.75 251.25 C 532.69 238.02 517.06 224.73 507.00 210.00 C 514.49 210.00 521.46 210.00 529.00 210.00 C 536.54 210.00 544.40 210.00 552.00 210.00 C 559.60 210.00 567.38 210.00 575.00 210.00 C 582.62 210.00 590.40 209.99 598.00 210.00 C 605.60 210.01 613.46 209.98 621.00 210.00 C 628.54 210.02 635.50 209.95 643.00 210.00 C 650.50 210.05 658.55 209.90 666.00 210.00 C 673.45 210.10 681.74 209.78 689.00 210.00 C 696.26 210.22 705.20 209.51 712.00 210.00 C 718.80 210.49 728.87 208.00 731.00 212.00 C 750.66 212.75 769.54 221.80 783.00 235.00 C 782.46 234.05 781.83 233.19 782.00 232.00 C 784.96 234.21 787.90 237.02 790.00 240.00 C 788.72 240.53 788.14 239.03 787.00 239.00 C 825.02 280.13 822.18 344.59 787.00 387.00 C 786.49 387.90 786.41 390.21 785.00 392.00 C 788.51 397.03 793.26 400.33 797.75 404.25 C 802.23 408.17 806.36 413.11 810.75 417.25 C 815.14 421.39 819.41 426.02 823.75 430.25 C 828.10 434.48 832.45 439.00 836.75 443.25 C 841.06 447.50 844.96 451.48 849.25 455.75 C 853.54 460.02 857.96 464.45 862.25 468.75 C 866.54 473.05 870.98 477.44 875.25 481.75 C 879.52 486.06 884.05 490.45 888.25 494.75 C 892.45 499.05 896.66 502.92 900.75 507.25 C 904.84 511.57 909.85 515.87 913.75 520.25 C 917.65 524.63 923.84 528.28 927.25 532.75 C 930.65 537.22 937.82 541.38 940.25 545.75 C 942.68 550.13 953.26 554.43 953.00 559.00 C 984.88 530.66 1004.64 505.14 1024.98 467.97 C 1045.31 430.81 1059.83 386.83 1063.00 342.00 C 1066.17 297.17 1056.94 241.14 1040.67 201.33 C 1024.41 161.52 1003.68 134.39 976.00 102.00 C 971.84 99.27 968.48 96.56 966.00 92.00 C 949.15 75.31 932.51 62.18 912.25 49.75 C 892.00 37.32 870.73 26.09 847.32 18.68 C 823.91 11.27 793.81 0.45 768.00 1.00 C 764.41 3.89 756.29 1.09 752.00 1.00 C 748.82 0.94 744.36 1.85 742.00 0.00 L 0.00 0.00 L 0.00 2.00 M 1047.00 331.00 C 975.00 331.00 903.00 331.00 831.00 331.00 C 831.59 285.52 823.91 241.55 783.25 213.75 C 742.59 185.95 686.77 197.73 636.00 196.00 C 585.23 194.27 522.82 197.29 471.00 196.00 C 531.33 257.49 588.85 313.98 647.00 374.00 C 627.17 373.87 606.77 374.17 587.00 374.00 C 567.23 373.83 545.45 374.33 526.00 374.00 C 506.55 373.67 484.62 374.71 466.00 374.00 C 447.38 373.29 421.82 375.53 405.00 374.00 C 388.18 372.47 384.27 355.57 372.25 346.75 C 360.22 337.94 352.36 326.57 341.25 316.75 C 330.14 306.93 321.69 296.92 311.25 286.75 C 300.80 276.58 290.74 266.57 280.25 256.75 C 269.75 246.93 260.02 236.23 249.75 226.25 C 239.49 216.26 229.89 206.34 219.75 196.25 C 209.61 186.16 199.31 175.95 189.25 165.75 C 179.18 155.56 169.26 145.73 158.77 136.23 C 148.28 126.73 138.50 115.62 128.25 105.75 C 117.99 95.89 108.40 85.81 98.25 75.75 C 88.09 65.69 77.87 55.11 67.30 45.70 C 56.73 36.29 46.85 25.01 37.00 15.00 C 81.00 14.97 125.00 15.05 169.00 15.00 C 213.00 14.95 258.11 15.09 302.00 15.00 C 345.89 14.91 390.41 15.19 434.00 15.00 C 477.59 14.81 524.09 15.41 567.00 15.00 C 609.91 14.59 658.72 15.90 700.00 15.00 C 741.28 14.10 784.53 16.78 820.07 26.93 C 855.62 37.07 882.45 49.51 911.23 68.77 C 940.01 88.03 958.33 105.17 980.25 131.75 C 1002.17 158.34 1015.94 183.56 1028.77 216.23 C 1041.61 248.90 1048.48 293.68 1047.00 331.00 Z"/>
+                    </g>
+                </svg>
+            </a>
+            <div class="header-content">
+                <h1>🚀 Developer Skill Summary Generator</h1>
+                <p>Fill out the questionnaire below to generate a professional markdown summary of your skills</p>
+            </div>
+        </div>
+        
+        <div class="content">
+         
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number" id="total-questions">0</div>
+                    <div class="stat-label">Total Questions</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="answered-questions">0</div>
+                    <div class="stat-label">Answered</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="completion-percentage">0%</div>
+                    <div class="stat-label">Complete</div>
+                </div>
+            </div>
+            
+            <div class="progress">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="job-titles-section">
+                <h3 class="job-titles-title">🎯 Job Titles You're Interested In</h3>
+                <p class="job-titles-description">List the job titles that interest you. Separate multiple titles with commas.</p>
+                <textarea 
+                    id="job-titles-input" 
+                    class="job-titles-textarea" 
+                    placeholder="Ex. Developer, Software Engineer, Senior React Developer, Python Team Leader, Full Stack Developer, DevOps Engineer"
+                ></textarea>
+            </div>
+            
+            <form id="questionnaire-form"></form>
+
+
+            <div class="instruction-header">
+                <p>Click the "Generate Markdown Summary" button below and save the generated <code>summary.md</code> file in your project. This file will be treated as the source of truth for automation.</p>
+            </div>
+            
+            <div class="button-container">
+                <button class="generate-btn" id="generate-summary">
+                    📄 Generate Markdown Summary
+                </button>
+                <button class="clear-btn" id="clear-data">
+                    🗑️ Clear Saved Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        // Embedded questions data
+        const questionsData = {
+            "title": "Comprehensive Developer Questions",
+            "questionCategories": [
+                {
+                    "categoryTitle": "Screening Questions",
+                    "questions": [
+                        {
+                            "question": "Are you legally authorized to work in the USA?",
+                            "type": "radio",
+                            "options": ["Yes", "No"],
+                            "hardcoded": "Yes"
+                        },
+                        {
+                            "question": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B)?",
+                            "type": "radio",
+                            "options": ["Yes", "No"],
+                            "hardcoded": "No"
+                        },
+                        {
+                            "question": "Are you willing to relocate?",
+                            "type": "radio",
+                            "options": ["Yes", "No"]
+                        },
+                        {
+                            "question": "What is your preferred work arrangement?",
+                            "type": "radio",
+                            "options": ["On-site", "Hybrid", "Fully Remote"]
+                        },
+                        {
+                            "question": "Are you able to commute to the office?",
+                            "type": "radio",
+                            "options": ["Yes", "No", "Not Applicable (Remote)"]
+                        },
+                        {
+                            "question": "What is your expected salary?",
+                            "type": "textarea"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "General & Methodologies",
+                    "questions": [
+                        {
+                            "question": "Full Stack Development",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Back-end Development",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Front-end Development",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Mobile Development",
+                            "type": "number"
+                        },
+                        {
+                            "question": "DevOps Engineering",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Data Engineering",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Machine Learning Engineering",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Team Lead",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Technical Lead",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Architecture Design",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Agile/Scrum",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Git",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Test-Driven Development (TDD)",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Behavior-Driven Development (BDD)",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Domain Driven Design (DDD)",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Code Review",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Pair Programming",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "Soft Skills & Leadership",
+                    "questions": [
+                        {
+                            "question": "Public Speaking",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Mentoring",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Project Leadership",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Team Management",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Client Communication",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Technical Writing",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Cross-functional Collaboration",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Conflict Resolution",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Presentation Skills",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Training & Workshops",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Stakeholder Management",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Process Improvement",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Technical Interviewing",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Candidate Assessment",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Interview Process Design",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Code Review in Interviews",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Behavioral Interviewing",
+                            "type": "number"
+                        },
+                        {
+                            "question": "System Design Interviewing",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Spoken Languages",
+                            "type": "textarea"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "Education & Achievements",
+                    "questions": [
+                        {
+                            "question": "Education & Certifications",
+                            "type": "textarea"
+                        },
+                        {
+                            "question": "Personal Projects",
+                            "type": "textarea"
+                        },
+                        {
+                            "question": "Awards & Recognition",
+                            "type": "textarea"
+                        },
+                        {
+                            "question": "Publications & Speaking",
+                            "type": "textarea"
+                        },
+                        {
+                            "question": "Volunteer Work & Community",
+                            "type": "textarea"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "Frontend Frameworks",
+                    "questions": [
+                        {
+                            "question": "React",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Angular",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Vue.js",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Svelte",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Next.js",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Nuxt.js",
+                            "type": "number"
+                        },
+                        {
+                            "question": "Gatsby",
+                            "type": "number"
+                        },
+                        {
+                            "question": "SvelteKit",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "Frontend State Management",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with Redux?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Redux Toolkit?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Zustand?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Jotai?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Recoil?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with MobX?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Vuex?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Pinia?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with NgRx?",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "Frontend Tools & Libraries",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with TypeScript?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with JavaScript (ES6+)?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Webpack?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Vite?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Parcel?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Rollup?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Babel?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with ESLint?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Prettier?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Styled Components?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Emotion?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Tailwind CSS?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Sass/SCSS?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with CSS Modules?",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "Frontend Testing",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with Jest?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with React Testing Library?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Cypress?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Playwright?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Selenium?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Vitest?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Mocha?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Jasmine?",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "Backend Languages",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with Node.js?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Python?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Java?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with C#?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Go (Golang)?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Rust?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with PHP?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Ruby?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Kotlin?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Scala?",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "Backend Frameworks",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with Express.js?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Fastify?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Koa.js?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with NestJS?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Django?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with FastAPI?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Flask?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Spring Boot?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with ASP.NET Core?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Gin (Go)?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Echo (Go)?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Actix Web (Rust)?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Laravel?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Symfony?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Ruby on Rails?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Sinatra?",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "Backend Tools & Libraries",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with GraphQL?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with REST APIs?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with gRPC?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with WebSockets?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Server-Sent Events (SSE)?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with microservices?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with API Gateway?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Message Queues (RabbitMQ, Kafka)?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Redis?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Elasticsearch?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Apache Kafka?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with RabbitMQ?",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "Relational Databases",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with PostgreSQL?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with MySQL?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with MariaDB?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with SQL Server?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Oracle Database?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with SQLite?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with CockroachDB?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Amazon RDS?",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "NoSQL Databases",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with MongoDB?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with CouchDB?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with DynamoDB?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Cassandra?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Couchbase?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Neo4j?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with ArangoDB?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with InfluxDB?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with TimescaleDB?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with FaunaDB?",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "Cloud Platforms",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with AWS?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Google Cloud (GCP)?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Microsoft Azure?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with DigitalOcean?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Heroku?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Vercel?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Netlify?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Railway?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Render?",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "DevOps & Infrastructure",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with Docker?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Kubernetes?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Docker Compose?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Terraform?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Ansible?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Chef?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Puppet?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Helm?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Istio?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Prometheus?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Grafana?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with ELK Stack (Elasticsearch, Logstash, Kibana)?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Jaeger?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Zipkin?",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "CI/CD & Version Control",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with GitHub Actions?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with GitLab CI?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Jenkins?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with CircleCI?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Travis CI?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Azure DevOps?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Bamboo?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with TeamCity?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Bitbucket Pipelines?",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "Security & Authentication",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with OAuth 2.0?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with JWT (JSON Web Tokens)?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with OpenID Connect?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with SAML?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Auth0?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Firebase Auth?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with AWS Cognito?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Keycloak?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Passport.js?",
+                            "type": "number"
+                        }
+                    ]
+                },
+                {
+                    "categoryTitle": "AI & Machine Learning",
+                    "questions": [
+                        {
+                            "question": "How many years of experience do you have with TensorFlow?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with PyTorch?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Scikit-learn?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with OpenAI API?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Hugging Face?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with LangChain?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Vertex AI?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with AWS Bedrock?",
+                            "type": "number"
+                        },
+                        {
+                            "question": "How many years of experience do you have with Azure OpenAI?",
+                            "type": "number"
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // Function to clean up question text
+        function cleanQuestionText(text) {
+            return text.replace(/^How many years of experience do you have with\s+/i, '')
+                      .replace(/^How many years of work experience do you have as\s+/i, '')
+                      .replace(/\?$/, '');
+        }
+
+        // Function to restrict input to numbers only
+        function restrictToNumbers(input) {
+            input.addEventListener('input', function(e) {
+                // Remove any non-numeric characters
+                this.value = this.value.replace(/[^0-9]/g, '');
+                
+                // Limit to 2 digits (0-99 years)
+                if (this.value.length > 2) {
+                    this.value = this.value.slice(0, 2);
+                }
+            });
+            
+            input.addEventListener('keydown', function(e) {
+                // Allow: backspace, delete, tab, escape, enter
+                if ([8, 9, 27, 13, 46].indexOf(e.keyCode) !== -1 ||
+                    // Allow: Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X
+                    (e.keyCode === 65 && e.ctrlKey === true) ||
+                    (e.keyCode === 67 && e.ctrlKey === true) ||
+                    (e.keyCode === 86 && e.ctrlKey === true) ||
+                    (e.keyCode === 88 && e.ctrlKey === true)) {
+                    return;
+                }
+                // Ensure that it is a number and stop the keypress
+                if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                    e.preventDefault();
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const formContainer = document.getElementById('questionnaire-form');
+            const generateButton = document.getElementById('generate-summary');
+            const totalQuestionsEl = document.getElementById('total-questions');
+            const answeredQuestionsEl = document.getElementById('answered-questions');
+            const completionPercentageEl = document.getElementById('completion-percentage');
+            const progressBarEl = document.getElementById('progress-bar');
+
+            let totalQuestions = 0;
+            let answeredQuestions = 0;
+
+            // Calculate total questions
+            questionsData.questionCategories.forEach(category => {
+                totalQuestions += category.questions.length;
+            });
+            totalQuestionsEl.textContent = totalQuestions;
+
+            // Generate the form
+            questionsData.questionCategories.forEach(category => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'category';
+
+                const categoryHeader = document.createElement('div');
+                categoryHeader.className = 'category-header';
+                
+                const categoryTitle = document.createElement('h2');
+                categoryTitle.className = 'category-title';
+                categoryTitle.textContent = category.categoryTitle;
+                categoryHeader.appendChild(categoryTitle);
+                categoryDiv.appendChild(categoryHeader);
+
+                const categoryContent = document.createElement('div');
+                categoryContent.className = 'category-content';
+
+                // Separate number questions from other questions
+                const numberQuestions = category.questions.filter(q => q.type === 'number');
+                const otherQuestions = category.questions.filter(q => q.type !== 'number');
+
+                // Create grid layout for number questions
+                if (numberQuestions.length > 0) {
+                    const gridContainer = document.createElement('div');
+                    gridContainer.className = 'grid-layout';
+
+                    numberQuestions.forEach((q, index) => {
+                        const gridItem = document.createElement('div');
+                        gridItem.className = 'grid-item';
+
+                        const label = document.createElement('div');
+                        label.className = 'grid-label';
+                        label.textContent = cleanQuestionText(q.question);
+
+                        const input = document.createElement('input');
+                        const inputId = `${category.categoryTitle.replace(/\s+/g, '-').toLowerCase()}-${index}`;
+                        input.type = 'number';
+                        input.className = 'grid-input';
+                        input.id = inputId;
+                        input.name = inputId;
+                        input.dataset.question = q.question;
+                        input.placeholder = 'Years';
+                        input.min = '0';
+                        input.max = '99';
+                        
+                        // Apply input restrictions for number inputs
+                        restrictToNumbers(input);
+
+                        gridItem.appendChild(label);
+                        gridItem.appendChild(input);
+                        gridContainer.appendChild(gridItem);
+                    });
+
+                    categoryContent.appendChild(gridContainer);
+                }
+
+                // Create regular layout for other questions
+                otherQuestions.forEach((q, index) => {
+                    const questionDiv = document.createElement('div');
+                    questionDiv.className = 'question-item';
+
+                    const label = document.createElement('label');
+                    const inputId = `${category.categoryTitle.replace(/\s+/g, '-').toLowerCase()}-${numberQuestions.length + index}`;
+                    label.setAttribute('for', inputId);
+                    label.textContent = cleanQuestionText(q.question);
+                    questionDiv.appendChild(label);
+                    
+                    if (q.type === 'radio') {
+                        const radioGroup = document.createElement('div');
+                        radioGroup.className = 'radio-group';
+                        
+                        q.options.forEach(option => {
+                            const radioItem = document.createElement('div');
+                            radioItem.className = 'radio-item';
+                            
+                            const radioInput = document.createElement('input');
+                            radioInput.type = 'radio';
+                            radioInput.id = `${inputId}-${option.replace(/\s+/g, '-').toLowerCase()}`;
+                            radioInput.name = inputId;
+                            radioInput.value = option;
+                            
+                            // Auto-select hardcoded values
+                            if (q.hardcoded && option === q.hardcoded) {
+                                radioInput.checked = true;
+                            }
+                            
+                            const radioLabel = document.createElement('label');
+                            radioLabel.setAttribute('for', radioInput.id);
+                            radioLabel.textContent = option;
+
+                            radioItem.appendChild(radioInput);
+                            radioItem.appendChild(radioLabel);
+                            radioGroup.appendChild(radioItem);
+                        });
+                        questionDiv.appendChild(radioGroup);
+                    } else if (q.type === 'textarea') {
+                        const textarea = document.createElement('textarea');
+                        textarea.id = inputId;
+                        textarea.name = inputId;
+                        textarea.dataset.question = q.question;
+                        textarea.placeholder = 'Enter your answer';
+                        
+                        // Apply special styling for salary textarea
+                        if (q.question.toLowerCase().includes('salary')) {
+                            textarea.className = 'salary-textarea';
+                        }
+                        
+                        questionDiv.appendChild(textarea);
+                    } else {
+                        const input = document.createElement('input');
+                        input.type = q.type;
+                        input.id = inputId;
+                        input.name = inputId;
+                        input.dataset.question = q.question;
+                        input.placeholder = 'Enter your answer';
+                        
+                        questionDiv.appendChild(input);
+                    }
+
+                    categoryContent.appendChild(questionDiv);
+                });
+
+                categoryDiv.appendChild(categoryContent);
+
+                // Add "Others" section for additional technologies
+                const othersSection = document.createElement('div');
+                othersSection.className = 'others-section';
+                
+                let othersTitle, othersDescription, othersTextarea;
+                
+                if (category.categoryTitle === 'Screening Questions') {
+                    othersTitle = document.createElement('h4');
+                    othersTitle.className = 'others-title';
+                    othersTitle.textContent = 'Additional Information';
+                    
+                    othersDescription = document.createElement('p');
+                    othersDescription.className = 'others-description';
+                    othersDescription.textContent = 'Any additional information you\'d like to include:';
+                    
+                    othersTextarea = document.createElement('textarea');
+                    othersTextarea.id = `others-${category.categoryTitle.replace(/\s+/g, '-').toLowerCase()}`;
+                    othersTextarea.name = othersTextarea.id;
+                    othersTextarea.placeholder = 'e.g., Additional notes, special circumstances, or other relevant information...';
+                } else if (category.categoryTitle === 'Education & Achievements') {
+                    othersDescription = document.createElement('p');
+                    othersDescription.className = 'others-description';
+                    othersDescription.textContent = 'Any additional information like valuable hobbies, knowledge, or other achievements:';
+                    
+                    othersTextarea = document.createElement('textarea');
+                    othersTextarea.id = `others-${category.categoryTitle.replace(/\s+/g, '-').toLowerCase()}`;
+                    othersTextarea.name = othersTextarea.id;
+                    othersTextarea.placeholder = 'e.g., Hobbies, additional knowledge, other achievements, or relevant information...';
+                } else if (category.categoryTitle === 'Soft Skills & Leadership') {
+                    othersDescription = document.createElement('p');
+                    othersDescription.className = 'others-description';
+                    othersDescription.textContent = 'Any additional soft skills, leadership qualities, or personal attributes:';
+                    
+                    othersTextarea = document.createElement('textarea');
+                    othersTextarea.id = `others-${category.categoryTitle.replace(/\s+/g, '-').toLowerCase()}`;
+                    othersTextarea.name = othersTextarea.id;
+                    othersTextarea.placeholder = 'e.g., Additional soft skills, leadership qualities, personal attributes, or other relevant skills...';
+                } else {
+                    othersDescription = document.createElement('p');
+                    othersDescription.className = 'others-description';
+                    othersDescription.textContent = 'Add any other technologies, frameworks, or tools not listed above:';
+                    
+                    othersTextarea = document.createElement('textarea');
+                    othersTextarea.id = `others-${category.categoryTitle.replace(/\s+/g, '-').toLowerCase()}`;
+                    othersTextarea.name = othersTextarea.id;
+                    othersTextarea.placeholder = 'e.g., Custom frameworks, specialized tools, or other technologies...';
+                }
+                
+                if (category.categoryTitle === 'Screening Questions') {
+                    othersSection.appendChild(othersTitle);
+                }
+                othersSection.appendChild(othersDescription);
+                othersSection.appendChild(othersTextarea);
+                
+                categoryDiv.appendChild(othersSection);
+                formContainer.appendChild(categoryDiv);
+            });
+
+            // Local Storage Functions
+            function saveToLocalStorage() {
+                const formData = {};
+                
+                // Save all input values
+                const inputs = formContainer.querySelectorAll('input, textarea');
+                inputs.forEach(input => {
+                    if (input.type === 'radio') {
+                        if (input.checked) {
+                            formData[input.name] = input.value;
+                        }
+                    } else {
+                        formData[input.name] = input.value;
+                    }
+                });
+                
+                // Save job titles
+                const jobTitlesInput = document.getElementById('job-titles-input');
+                if (jobTitlesInput) {
+                    formData['job-titles-input'] = jobTitlesInput.value;
+                }
+                
+                localStorage.setItem('developerQuestionnaireData', JSON.stringify(formData));
+            }
+            
+            function loadFromLocalStorage() {
+                const savedData = localStorage.getItem('developerQuestionnaireData');
+                if (savedData) {
+                    try {
+                        const formData = JSON.parse(savedData);
+                        
+                        // Restore all input values
+                        Object.keys(formData).forEach(name => {
+                            const input = formContainer.querySelector(`[name="${name}"]`) || document.getElementById(name);
+                            if (input) {
+                                if (input.type === 'radio') {
+                                    const radioInput = formContainer.querySelector(`input[name="${name}"][value="${formData[name]}"]`);
+                                    if (radioInput) {
+                                        radioInput.checked = true;
+                                    }
+                                } else {
+                                    input.value = formData[name];
+                                }
+                            }
+                        });
+                        
+                        // Restore job titles
+                        const jobTitlesInput = document.getElementById('job-titles-input');
+                        if (jobTitlesInput && formData['job-titles-input']) {
+                            jobTitlesInput.value = formData['job-titles-input'];
+                        }
+                        
+                        console.log('Form data restored from local storage');
+                    } catch (error) {
+                        console.error('Error loading form data from local storage:', error);
+                    }
+                }
+            }
+            
+            function clearLocalStorage() {
+                localStorage.removeItem('developerQuestionnaireData');
+                console.log('Local storage cleared');
+            }
+
+            // Update progress when inputs change
+            function updateProgress() {
+                const inputs = formContainer.querySelectorAll('input[type="number"], input[type="text"]');
+                const textareas = formContainer.querySelectorAll('textarea');
+                const checkedRadios = formContainer.querySelectorAll('input[type="radio"]:checked');
+                const jobTitlesInput = document.getElementById('job-titles-input');
+                
+                answeredQuestions = 0;
+                
+                // Count filled text/number inputs
+                inputs.forEach(input => {
+                    if (input.value.trim() !== '') {
+                        answeredQuestions++;
+                    }
+                });
+                
+                // Count filled textareas
+                textareas.forEach(textarea => {
+                    if (textarea.value.trim() !== '') {
+                        answeredQuestions++;
+                    }
+                });
+                
+                // Count checked radio buttons (grouped by name)
+                const radioGroups = new Set();
+                checkedRadios.forEach(radio => {
+                    radioGroups.add(radio.name);
+                });
+                answeredQuestions += radioGroups.size;
+                
+                // Add job titles as a bonus question (optional)
+                if (jobTitlesInput && jobTitlesInput.value.trim() !== '') {
+                    answeredQuestions += 0.5; // Half point for job titles
+                }
+                
+                const percentage = totalQuestions > 0 ? Math.round((answeredQuestions / totalQuestions) * 100) : 0;
+                
+                answeredQuestionsEl.textContent = Math.floor(answeredQuestions);
+                completionPercentageEl.textContent = percentage + '%';
+                progressBarEl.style.width = percentage + '%';
+            }
+
+            // Add event listeners for progress tracking and local storage
+            formContainer.addEventListener('input', () => {
+                updateProgress();
+                saveToLocalStorage();
+            });
+            formContainer.addEventListener('change', () => {
+                updateProgress();
+                saveToLocalStorage();
+            });
+            
+            // Add event listener for job titles textarea
+            const jobTitlesInput = document.getElementById('job-titles-input');
+            if (jobTitlesInput) {
+                jobTitlesInput.addEventListener('input', () => {
+                    updateProgress();
+                    saveToLocalStorage();
+                });
+            }
+
+            // Load saved data from local storage
+            loadFromLocalStorage();
+
+            // Initial progress update
+            updateProgress();
+
+            // Generate markdown summary
+            generateButton.addEventListener('click', () => {
+                let markdownContent = `# Developer Skill Summary\n\n`;
+                markdownContent += `*Generated on ${new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                })}*\n\n`;
+
+                // Add job titles section
+                const jobTitlesInput = document.getElementById('job-titles-input');
+                if (jobTitlesInput && jobTitlesInput.value.trim() !== '') {
+                    markdownContent += `## 🎯 Target Job Titles\n\n`;
+                    const jobTitles = jobTitlesInput.value.trim().split(',').map(title => title.trim()).filter(title => title);
+                    jobTitles.forEach(title => {
+                        markdownContent += `- ${title}\n`;
+                    });
+                    markdownContent += `\n`;
+                }
+
+                // Add table of contents
+                markdownContent += `## Table of Contents\n\n`;
+                questionsData.questionCategories.forEach(category => {
+                    markdownContent += `- [${category.categoryTitle}](#${category.categoryTitle.toLowerCase().replace(/\s+/g, '-')})\n`;
+                });
+                markdownContent += `\n---\n\n`;
+
+                // Process each category
+                questionsData.questionCategories.forEach(category => {
+                    markdownContent += `## ${category.categoryTitle}\n\n`;
+                    
+                    let hasAnswers = false;
+                    const categoryAnswers = [];
+
+                    // Separate number questions from other questions for processing
+                    const numberQuestions = category.questions.filter(q => q.type === 'number');
+                    const otherQuestions = category.questions.filter(q => q.type !== 'number');
+
+                    // Process number questions (grid layout)
+                    numberQuestions.forEach((q, index) => {
+                        const inputId = `${category.categoryTitle.replace(/\s+/g, '-').toLowerCase()}-${index}`;
+                        const input = formContainer.querySelector(`input[name="${inputId}"]`);
+                        if (input && input.value.trim() !== '') {
+                            const value = `${input.value} year${input.value !== '1' ? 's' : ''}`;
+                            categoryAnswers.push(`- **${cleanQuestionText(q.question)}**: ${value}`);
+                            hasAnswers = true;
+                        }
+                    });
+
+                    // Process other questions (regular layout)
+                    otherQuestions.forEach((q, index) => {
+                        const inputId = `${category.categoryTitle.replace(/\s+/g, '-').toLowerCase()}-${numberQuestions.length + index}`;
+                        
+                        if (q.type === 'radio') {
+                            const checkedRadio = formContainer.querySelector(`input[name="${inputId}"]:checked`);
+                            if (checkedRadio) {
+                                categoryAnswers.push(`- **${cleanQuestionText(q.question)}**: ${checkedRadio.value}`);
+                                hasAnswers = true;
+                            }
+                        } else if (q.type === 'textarea') {
+                            const textarea = formContainer.querySelector(`textarea[name="${inputId}"]`);
+                            if (textarea && textarea.value.trim() !== '') {
+                                categoryAnswers.push(`- **${cleanQuestionText(q.question)}**: ${textarea.value}`);
+                                hasAnswers = true;
+                            }
+                        } else {
+                            const input = formContainer.querySelector(`input[name="${inputId}"]`);
+                            if (input && input.value.trim() !== '') {
+                                categoryAnswers.push(`- **${cleanQuestionText(q.question)}**: ${input.value}`);
+                                hasAnswers = true;
+                            }
+                        }
+                    });
+
+                    if (hasAnswers) {
+                        categoryAnswers.forEach(answer => {
+                            markdownContent += `${answer}\n`;
+                        });
+                    } else {
+                        markdownContent += `*No responses provided for this category.*\n`;
+                    }
+
+                    // Add "Others" section if filled
+                    const othersTextarea = formContainer.querySelector(`textarea[name="others-${category.categoryTitle.replace(/\s+/g, '-').toLowerCase()}"]`);
+                    if (othersTextarea && othersTextarea.value.trim() !== '') {
+                        if (category.categoryTitle === 'Screening Questions') {
+                            markdownContent += `\n**Additional Information:**\n${othersTextarea.value}\n`;
+                        } else if (category.categoryTitle === 'Education & Achievements') {
+                            markdownContent += `\n**Additional Information:**\n${othersTextarea.value}\n`;
+                        } else if (category.categoryTitle === 'Soft Skills & Leadership') {
+                            markdownContent += `\n**Additional Soft Skills:**\n${othersTextarea.value}\n`;
+                        } else {
+                            markdownContent += `\n**Other Technologies:**\n${othersTextarea.value}\n`;
+                        }
+                    }
+                    
+                    markdownContent += `\n`;
+                });
+
+                // Add summary statistics
+                markdownContent += `## Summary Statistics\n\n`;
+                markdownContent += `- **Total Questions**: ${totalQuestions}\n`;
+                markdownContent += `- **Questions Answered**: ${answeredQuestions}\n`;
+                markdownContent += `- **Completion Rate**: ${Math.round((answeredQuestions / totalQuestions) * 100)}%\n\n`;
+
+                // Add footer
+                markdownContent += `---\n\n`;
+                markdownContent += `*This summary was generated using the Developer Skill Summary Generator.*\n`;
+
+                // Create and download the file
+                const blob = new Blob([markdownContent], { type: 'text/markdown' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'summary.md';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                // Show success message
+                const originalText = generateButton.textContent;
+                generateButton.textContent = '✅ Summary Generated!';
+                generateButton.style.background = 'rgba(46, 204, 113, 0.2)';
+                generateButton.style.borderColor = 'rgba(46, 204, 113, 0.5)';
+                
+                setTimeout(() => {
+                    generateButton.textContent = originalText;
+                    generateButton.style.background = 'rgba(255, 255, 255, 0.1)';
+                    generateButton.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                }, 2000);
+            });
+
+            // Clear data button event listener
+            const clearButton = document.getElementById('clear-data');
+            if (clearButton) {
+                clearButton.addEventListener('click', () => {
+                    if (confirm('Are you sure you want to clear all saved data? This action cannot be undone.')) {
+                        clearLocalStorage();
+                        // Clear all form inputs
+                        const inputs = formContainer.querySelectorAll('input, textarea');
+                        inputs.forEach(input => {
+                            if (input.type === 'radio') {
+                                input.checked = false;
+                            } else {
+                                input.value = '';
+                            }
+                        });
+                        
+                        // Clear job titles
+                        const jobTitlesInput = document.getElementById('job-titles-input');
+                        if (jobTitlesInput) {
+                            jobTitlesInput.value = '';
+                        }
+                        
+                        // Update progress
+                        updateProgress();
+                        
+                        alert('All saved data has been cleared!');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
